@@ -27,3 +27,7 @@ Claude ausführen
 Opencode ausführen
 
 	opencode
+
+### NICE TO KNOW: 
+
+Wenn man innerhalb des Containers (via Shell) Konfigurationsanpassungen durchführt oder Befehle ausführt, dann bleiben diese Änderungen bzw. die Shell-Historie erhalten, wenn man den Container nicht mittels "docker compose down" herunterfährt, sondern stattdessen "docker compose stop" nutzt.
