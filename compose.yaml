@@ -6,9 +6,9 @@ services:
       context: ./
     working_dir: /root/work
     volumes:
-      - ./root/work:/root/work
+      - ./work:/root/work
     #command: sh -c "apt install curl >/dev/null && exec bash"
-    command: sh -c "exec bash"
+    #command: sh -c "exec bash"
     stdin_open: true
     tty: true
     network_mode: host
