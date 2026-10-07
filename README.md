@@ -20,13 +20,17 @@ Die Coding-Shell starten
 
 	docker compose exec shell bash
 
-Claude ausführen
-
-	claude
-
 Opencode ausführen
 
 	opencode
+
+Qwen ausführen
+
+	qwen
+
+Claude ausführen
+
+	claude
 
 ### NICE TO KNOW: 
 

@@ -1,7 +1,7 @@
 services:
   shell:
     #image: ubuntu:24.04
-    image: haaner/ai-coding:v1 # Dieses Image wurde aus dem untenstehende Build erzeugt und bei Docker Hub hochgeladen. Es verkürzt den Start des Containers, weil durch die Verwendung des Images der langwierige Build-Prozess entfällt
+    image: haaner/ai-coding:1.1 # Dieses Image wurde aus dem untenstehende Build erzeugt und bei Docker Hub hochgeladen. Es verkürzt den Start des Containers, weil durch die Verwendung des Images der langwierige Build-Prozess entfällt
     build:
       context: ./
     working_dir: /root/work
