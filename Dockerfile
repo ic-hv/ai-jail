@@ -5,16 +5,27 @@ RUN apt update
 RUN DEBIAN_FRONTEND=noninteractive apt install -y curl vim libatomic1
 RUN DEBIAN_FRONTEND=noninteractive apt install -y php-cli python3
 
+ENV NVM_DIR=/usr/local/nvm
+ENV NODE_VERSION=22
+
+RUN mkdir -p "$NVM_DIR" \
+ && curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash \
+ && . "$NVM_DIR/nvm.sh" \
+ && nvm install "$NODE_VERSION" \
+ && NODE_BIN="$NVM_DIR/versions/node/$(nvm version "$NODE_VERSION")/bin" \
+ && ln -sf "$NODE_BIN/node" /usr/local/bin/node \
+ && ln -sf "$NODE_BIN/npm" /usr/local/bin/npm \
+ && ln -sf "$NODE_BIN/npx" /usr/local/bin/npx 
+
 RUN mv /root/.bashrc /root/.bashrc.bak
 
-RUN curl -fsSL https://get.pnpm.io/install.sh | bash
 RUN curl -fsSL https://opencode.ai/install | bash
 RUN curl -fsSL https://claude.ai/install.sh | bash
 RUN curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.sh | bash
 
 RUN mv /root/.bashrc.bak /root/.bashrc
 
-RUN rm -rf /root/bin ; mkdir /root/bin
-RUN for i in /root/.local/share/pnpm/bin/* /root/.opencode/bin/opencode /root/.local/bin/claude /root/.local/bin/qwen ; do ln -s $i /root/bin ; done
+RUN mkdir -p /root/bin
+RUN for i in /root/.opencode/bin/opencode /root/.local/bin/claude /root/.local/bin/qwen ; do ln -sf $i /root/bin ; done
 
 RUN echo "export PATH=/root/bin:$PATH" >> /root/.bashrc
