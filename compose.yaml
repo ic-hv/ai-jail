@@ -10,6 +10,6 @@ services:
     #command: sh -c "apt install curl >/dev/null && exec bash"
     stdin_open: true
     tty: true
-    network_mode: host # sicherer wäre es, diese Zeile wegzulassen ... 
+    network_mode: host # kann man machen, ist aber "unsicher" - besser via extra_hosts
     #extra_hosts:
     #  - 'host.docker.internal:host-gateway'

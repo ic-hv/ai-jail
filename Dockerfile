@@ -30,5 +30,7 @@ RUN for i in /root/.opencode/bin/opencode /root/.local/bin/claude /root/.local/b
 
 RUN echo "export PATH=/root/bin:$PATH" >> /root/.bashrc
 
-COPY opencode.json /root/.opencode/
+COPY opencode.jsonc /root/.config/opencode/
 COPY claude.json /root/.claude.json
+
+COPY AGENTS.md /root/.claude/CLAUDE.md
