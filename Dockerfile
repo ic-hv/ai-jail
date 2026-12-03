@@ -29,3 +29,6 @@ RUN mkdir -p /root/bin
 RUN for i in /root/.opencode/bin/opencode /root/.local/bin/claude /root/.local/bin/qwen ; do ln -sf $i /root/bin ; done
 
 RUN echo "export PATH=/root/bin:$PATH" >> /root/.bashrc
+
+COPY opencode.json /root/.opencode/
+COPY claude.json /root/.claude.json

@@ -5,12 +5,11 @@ services:
     build:
       context: ./
     working_dir: /root/work
-    extra_hosts:
-      - 'host.docker.internal:host-gateway'
     volumes:
       - ./work:/root/work
     #command: sh -c "apt install curl >/dev/null && exec bash"
-    #command: sh -c "exec bash"
     stdin_open: true
     tty: true
-    network_mode: host
+    network_mode: host # sicherer wäre es, diese Zeile wegzulassen ... 
+    #extra_hosts:
+    #  - 'host.docker.internal:host-gateway'
