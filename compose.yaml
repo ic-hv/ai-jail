@@ -1,7 +1,7 @@
 services:
   shell:
-    #image: ubuntu:24.04
-    image: haaner/ai-coding:1.2 # Dieses Image wurde aus dem untenstehende Build erzeugt und bei Docker Hub hochgeladen. Es verkürzt den Start des Containers, weil durch die Verwendung des Images der langwierige Build-Prozess entfällt
+    image: ubuntu:26.04
+    #image: haaner/ai-coding:1.2 # Dieses Image wurde aus dem untenstehende Build erzeugt und bei Docker Hub hochgeladen. Es verkürzt den Start des Containers, weil durch die Verwendung des Images der langwierige Build-Prozess entfällt
     build:
       context: ./
     working_dir: /root/work
@@ -10,6 +10,13 @@ services:
     #command: sh -c "apt install curl >/dev/null && exec bash"
     stdin_open: true
     tty: true
-    network_mode: host # kann man machen, ist aber "unsicher" - besser via extra_hosts
-    #extra_hosts:
-    #  - 'host.docker.internal:host-gateway'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+  
+  host-relay:
+    image: alpine/socat
+    network_mode: host
+    command: [ "TCP-LISTEN:9222,fork,reuseaddr,bind=host.docker.internal", "TCP-CONNECT:127.0.0.1:9222" ]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped  
